@@ -82,7 +82,7 @@ main.pub{padding:44px 0 60px;background:var(--white)}
 .note{font-size:13px;color:var(--grey)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
 .card{background:var(--cream);border:0;border-radius:0;display:flex;flex-direction:column;overflow:hidden}
-.date{background:var(--sage);color:var(--forest);padding:14px 18px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.date{background:var(--sage);color:var(--forest);padding:14px 18px;min-height:78px;display:flex;gap:14px;align-items:center;justify-content:space-between}
 .date .dd{display:flex;gap:12px;align-items:center}
 .date .d{font-size:36px;font-weight:700;line-height:1}
 .date .m{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:600;line-height:1.35}
@@ -364,7 +364,9 @@ const seed = () => {
     ev(2,'Primavera nell\'orto','2027-04-30','19:30',35,['Antipasto: Crostini con patè di fave e pecorino','Primo: Risotto agli asparagi della Tenuta','Secondo: Frittata alle erbe di campo con insalata dell\'orto','Dolce: Torta di mele e cannella']),
     ev(3,'Serata dei formaggi','2027-05-08','19:30',38,['Antipasto: Tagliere di formaggi locali con mostarde nostre','Primo: Gnocchi di patate al burro e salvia','Secondo: Polenta e funghi','Dolce: Crostata con confettura di albicocche']),
     ev(4,'Profumi di maggio','2027-05-21','20:00',35,['Antipasto: Sformatino di zucchine con crema al parmigiano','Primo: Bigoli al ragù bianco di verdure','Secondo: Coniglio alle erbe con patate al forno','Dolce: Semifreddo alle fragole']),
-    ev(5,'Notte d\'estate','2027-06-05','20:00',40,['Antipasto: Panzanella con pomodori dell\'orto','Primo: Tagliatelle ai fiori di zucca','Secondo: Verdure grigliate e formaggio alla piastra','Dolce: Panna cotta ai frutti di bosco'])
+    ev(5,'Notte d\'estate','2027-06-05','20:00',40,['Antipasto: Panzanella con pomodori dell\'orto','Primo: Tagliatelle ai fiori di zucca','Secondo: Verdure grigliate e formaggio alla piastra','Dolce: Panna cotta ai frutti di bosco']),
+    ev(6,'Sapori di luglio','2027-07-10','20:00',38,['Antipasto: Caprese con pomodori cuore di bue e basilico','Primo: Risotto alle zucchine e menta','Secondo: Pollo ruspante alle erbe con patate novelle','Dolce: Sorbetto alle pesche della Tenuta']),
+    ev(7,'Vendemmia in Tenuta','2027-09-11','19:30',40,['Antipasto: Crostini con fichi e formaggio di capra','Primo: Pappardelle al ragù d\'anatra','Secondo: Zucca al forno con salsa di noci','Dolce: Schiacciata con l\'uva'])
   ];
   let i = 100;
   const b = (ev, zone, n, name, diet, allergie, notes, source, c) => ({id:i++, code:c||code(), ev, zone, n, name, phone:'+39 000 000 0' + pad(i%100) + '1', email:name.toLowerCase().replace(/[^a-z]+/g,'.').replace(/^\.|\.$/g,'') + '@esempio.it', cel:diet[0], veg:diet[1], kid:diet[2], allergie, notes, source, status:'attiva'});
